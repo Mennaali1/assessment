@@ -1,25 +1,64 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
 
-function App() {
+const App = () => {
+  const [checkedItems, setCheckedItems] = useState([]);
+  const items = ["Page 1", "Page 2", "Page 3", "Page 4", "Page 5", "Page 6"];
+
+  const handleCheck = (item) => {
+    if (checkedItems.includes(item)) {
+      setCheckedItems(checkedItems.filter((i) => i !== item));
+    } else {
+      setCheckedItems([...checkedItems, item]);
+    }
+  };
+
+  const handleSelectAll = () => {
+    if (checkedItems.length === items.length) {
+      setCheckedItems([]);
+    } else {
+      setCheckedItems([...items]);
+    }
+  };
+
+  const isAllChecked = checkedItems.length === items.length;
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <div className="card">
+        <div className="scroll-box">
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={isAllChecked}
+              onChange={handleSelectAll}
+            />
+            All Pages
+          </label>
+          <hr className="separator" />
+          {items.map((item) => (
+            <label key={item} className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={checkedItems.includes(item)}
+                onChange={() => handleCheck(item)}
+              />
+              {item}
+            </label>
+          ))}
+        </div>
+        <hr className="separator" />
+        <div className="button-wrapper">
+          <button
+            className={`custom-button ${checkedItems.length > 0 ? "active" : ""}`}
+            onClick={() => alert("Button clicked!")}
+          >
+            Done
+          </button>
+        </div>
+      </div>
     </div>
   );
-}
+};
 
 export default App;
