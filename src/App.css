@@ -49,6 +49,10 @@ body {
   vertical-align: middle;
   cursor: pointer;
 }
+.all-pages {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
 
 /* Keep checkbox on right */
 .checkbox-label input[type="checkbox"] {
@@ -60,7 +64,7 @@ body {
 .separator {
   border: none;
   border-top: 1px solid #ccc;
-  margin: 15px 0;
+  margin: 10px 0;
 }
 
 .button-wrapper {

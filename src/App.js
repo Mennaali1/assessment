@@ -27,14 +27,17 @@ const App = () => {
     <div className="container">
       <div className="card">
         <div className="scroll-box">
-          <label className="checkbox-label">
-            <input
-              type="checkbox"
-              checked={isAllChecked}
-              onChange={handleSelectAll}
-            />
-            All Pages
-          </label>
+          <div className="all-pages">
+            <label className="checkbox-label">
+              <span>All Pages</span>
+              <input
+                type="checkbox"
+                checked={isAllChecked}
+                onChange={handleSelectAll}
+              />
+            </label>
+          </div>
+
           <hr className="separator" />
           {items.map((item) => (
             <label key={item} className="checkbox-label">
